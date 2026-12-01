@@ -1,33 +1,67 @@
 ---
 import '../../styles/global.css';
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content="Reel Good frontend project in progress — Nicholas Perikli."/><title>Reel Good — Movie Discovery Web Application — Nicholas Perikli</title></head><body>
-<header><div class="container nav"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><nav><a href="/">Home</a><a href="/case-studies">Case Studies</a><a href="/about">About</a><a class="cta" href="mailto:nicholasperikli@gmail.com">Contact</a></nav></div></header>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content="Reel Good AI Cinema Concierge case study — Nicholas Perikli."/><title>Reel Good — AI Cinema Concierge — Nicholas Perikli</title></head><body>
+<header><div class="container nav"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><nav><a href="/">Home</a><a href="/case-studies">Case Studies</a><a href="/tutoring">Tutoring</a><a href="/about">About</a><a class="cta" href="mailto:nicholasperikli@gmail.com">Contact</a></nav></div></header>
 <main>
-<section class="page-head"><div class="container"><span class="status-pill">In progress</span><div class="eyebrow">Frontend · React · TypeScript · Vite</div><h1>Reel Good — Movie Discovery Web Application</h1><p class="section-lead">A user-facing movie discovery application being developed as part of the FlyRank frontend track.</p></div></section>
+<section class="page-head"><div class="container"><span class="status-pill completed">Completed</span><div class="eyebrow">Product Engineering · React · TypeScript · Gemini</div><h1>Reel Good — AI Cinema Concierge</h1><p class="section-lead">A completed movie-discovery product that evolved from a 14-stage frontend engineering capstone into a focused AI recommendation application for individuals and groups.</p></div></section>
 <section><div class="container content">
-<section class="story-section"><h2>Project at a glance</h2><div class="story-grid"><div class="story-step"><strong>1 · Objective</strong><p>Build a usable frontend around live external movie data rather than a static interface.</p></div><div class="story-step"><strong>2 · Data</strong><p>Movie metadata returned by the OMDb API, supported by a small curated starter collection.</p></div><div class="story-step"><strong>3 · Method</strong><p>Use React, TypeScript and Vite for search, detail pages, routing and genre browsing, with Firebase architecture for authentication and favourites.</p></div><div class="story-step"><strong>4 · Evaluation</strong><p>Automated tests cover routing, live movie flows and account/favourites behaviour; final live Firebase verification remains outstanding.</p></div><div class="story-step story-impact"><strong>5 · Outcome</strong><p>The project demonstrates user-facing product development and external-API integration, but remains explicitly in progress until its remaining verification work is complete.</p></div></div></section>
-<h2>Current implementation</h2>
+
+<section class="story-section"><h2>Project at a glance</h2><div class="story-grid">
+<div class="story-step"><strong>1 · Objective</strong><p>Make it easier to decide what to watch by combining reliable movie information with recommendations tailored to individual preferences, group preferences and a signed-in user's saved favourites.</p></div>
+<div class="story-step"><strong>2 · Data</strong><p>OMDb provides verified movie metadata; recommendation inputs come from stated viewing preferences and, for personalised mode, the relevant information from a user's saved favourites.</p></div>
+<div class="story-step"><strong>3 · Method</strong><p>Build the product in React and TypeScript, use Gemini for structured recommendation reasoning, validate requests and responses with Zod, verify movie identities through OMDb and use Firebase for authentication and favourites.</p></div>
+<div class="story-step"><strong>4 · Evaluation</strong><p>Combine unit/component tests, desktop/mobile browser journeys, accessibility checks, Lighthouse audits, CI and production verification rather than relying on a successful local demo.</p></div>
+<div class="story-step story-impact"><strong>5 · Outcome</strong><p>The standalone AI product was accepted in production on 1 December 2026. Its final verification passed 23 unit/component tests and six desktop/mobile browser tests, with local mobile Lighthouse scores reaching 100 for performance, accessibility and SEO on the AI Movie Picker.</p></div>
+</div></section>
+
+<h2>Context and objective</h2>
+<p>Traditional movie search is useful when a viewer already knows what title to find. Reel Good addresses the harder decision problem: choosing what to watch. The product supports <strong>Watch Alone</strong>, <strong>Watch Together</strong> and <strong>For You</strong> modes so the same interface can reason over individual preferences, group compromises or saved favourites.</p>
+
+<h2>Data and constraints</h2>
+<p>OMDb is used for factual movie information and identity verification. Gemini handles subjective recommendation reasoning but is explicitly prevented from being the authority for ratings, runtimes or streaming availability. Personalised recommendations use relevant saved movie information rather than credentials or personal identifiers.</p>
+
+<h2>Technical solution</h2>
 <ul>
-<li>React + TypeScript + Vite application architecture.</li>
-<li>Live OMDb title search with pagination, loading, empty and error states, request cancellation and stale-response protection.</li>
-<li>Movie detail pages, genre browsing, poster fallbacks and verified IMDb links.</li>
-<li>Server-side OMDb proxy with caching, request limiting and bounded detail enrichment.</li>
-<li>Firebase email/password authentication and UID-scoped favourites architecture.</li>
-<li>Vitest and React Testing Library coverage for routing, live movie flows and authentication/favourites behaviour.</li>
+<li>React, TypeScript and Vite for the responsive client application.</li>
+<li>Node.js server-side handlers for recommendation and movie requests.</li>
+<li>Google Gemini for structured, spoiler-free recommendation reasoning.</li>
+<li>Zod validation for bounded request and response schemas.</li>
+<li>OMDb verification to confirm movie titles, years and factual metadata.</li>
+<li>Firebase authentication and user-scoped favourites.</li>
+<li>Rate limits, timeouts and safe failure states for provider errors and invalid responses.</li>
+</ul>
+<div class="callout">The LLM handles subjective taste; deterministic server logic validates structure and checks movie facts. The product does not rely on the model to invent or verify factual metadata.</div>
+
+<h2>Evaluation and evidence</h2>
+<p>The standalone application uses automated type checks, unit/component tests, Playwright browser journeys, axe accessibility checks, Lighthouse audits and GitHub Actions. The earlier 14-stage frontend capstone provides the engineering lineage: its integrated production release records <strong>100 passing component/server tests and 24 passing browser journeys</strong>.</p>
+
+<h2>Key results</h2>
+<ul>
+<li>The standalone product supports three recommendation modes: <strong>Watch Alone, Watch Together and For You</strong>.</li>
+<li>Final standalone verification passed <strong>23 unit/component tests</strong> and <strong>6 desktop/mobile browser tests</strong>.</li>
+<li>Automated axe checks reported <strong>zero violations in the tested states</strong>.</li>
+<li>Local mobile Lighthouse for the Catalogue reached <strong>100 performance, 100 accessibility, 96 best practices and 100 SEO</strong>.</li>
+<li>The AI Movie Picker reached <strong>100 / 100 / 100 / 100</strong> across those same Lighthouse categories locally.</li>
+<li>The configured production deployment was verified ready, and production functionality was accepted on <strong>1 December 2026</strong>.</li>
 </ul>
 
-<h2>Current verification</h2>
-<p>Automated frontend tests cover the major flows and the application is publicly previewable. OMDb integration, routing and core UI behaviour are implemented.</p>
+<h2>Limitations and scope</h2>
+<p>Recommendations remain subjective and depend on external provider availability. OMDb does not provide reliable regional streaming availability. The recorded Lighthouse results are local mobile audits rather than configured-production Lighthouse measurements, and automated accessibility checks do not establish full WCAG conformance.</p>
 
-<h2>Remaining work</h2>
-<p>Firebase/live end-to-end verification, browser/mobile manual checks and later frontend-capstone work remain outstanding. The project is therefore intentionally separated from the completed case studies.</p>
+<h2>Practical relevance</h2>
+<p>The project demonstrates a production-oriented pattern for AI product development: let the language model handle ambiguous preference reasoning while deterministic services verify facts, validate data, protect credentials and constrain failure modes.</p>
+
+<h2>What this case proves</h2>
+<p>I can take a frontend product from core application architecture through accessibility, testing, resilience and production release, then extend it into a focused AI product where LLM reasoning is bounded by schema validation, factual verification and deterministic application logic.</p>
 
 <h2>Evidence</h2>
-<p><a class="cta" href="https://nicholas-perikli-reel-good.onrender.com" target="_blank" rel="noreferrer">Open live Reel Good preview →</a></p>
-<p>The source repository remains private while the frontend capstone is still being developed.</p>
+<p><a class="cta" href="https://reel-good-ai.vercel.app" target="_blank" rel="noreferrer">Open live application →</a></p>
+<p><a class="cta secondary" href="https://github.com/NiknaxTheGreek/reel-good-ai" target="_blank" rel="noreferrer">View standalone AI repository →</a></p>
+<p><a class="cta secondary" href="https://github.com/NiknaxTheGreek/flyrank-frontend-capstone" target="_blank" rel="noreferrer">View 14-stage frontend capstone →</a></p>
+<p><a class="cta secondary" href="https://github.com/NiknaxTheGreek/reel-good-ai/blob/main/REPORT.md" target="_blank" rel="noreferrer">Read technical report →</a></p>
 <p><a href="/case-studies">← Back to case studies</a></p>
 </div></section>
 </main>
-<footer><div class="container footer-grid"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><div class="small">In progress · Frontend product development</div></div></footer>
+<footer><div class="container footer-grid"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><div class="small">Product engineering · AI integration · Evidence-led release</div></div></footer>
 </body></html>
