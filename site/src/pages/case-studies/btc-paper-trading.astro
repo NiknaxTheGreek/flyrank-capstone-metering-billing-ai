@@ -1,0 +1,37 @@
+---
+import '../../styles/global.css';
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content="BTC USD paper-trading system current work — Nicholas Perikli."/><title>BTC/USD Paper-Trading System — Nicholas Perikli</title></head><body>
+<header><div class="container nav"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><nav><a href="/">Home</a><a href="/case-studies">Case Studies</a><a href="/tutoring">Tutoring</a><a href="/about">About</a><a class="cta" href="mailto:nicholasperikli@gmail.com">Contact</a></nav></div></header>
+<main>
+<section class="page-head"><div class="container"><span class="status-pill">In progress</span><div class="eyebrow">Time Series · ML · Trading Systems · Python</div><h1>BTC/USD Paper-Trading System</h1><p class="section-lead">An Apziva capstone currently being built as an auditable long-only BTC/USD paper-trading system with ML-assisted hourly decisions.</p></div></section>
+<section><div class="container content">
+<h2>Current objective</h2>
+<p>Build one transparent BTC/USD spot strategy that predicts the next hourly closing price and converts the predicted percentage change into deterministic BUY, HOLD or SELL decisions. LOW, MEDIUM and HIGH risk profiles change trade quantity only, not the model or decision thresholds.</p>
+
+<h2>Work completed so far</h2>
+<ul>
+<li>Project discovery, scope and requirements completed.</li>
+<li>Financial foundations and market-research modules completed.</li>
+<li>Architecture simplified from the original multi-strategy design to one active long-only spot strategy.</li>
+<li>A conversational LLM risk-profile step is separated from the deterministic trading algorithm.</li>
+<li>DCA is retained as an independent buy-only benchmark rather than mixed into the active strategy.</li>
+</ul>
+
+<h2>Current stage</h2>
+<p>The current engineering work is centred on the market-data and feature pipeline: roughly six months of completed hourly BTC/USD OHLCV, a <strong>23-hour input lookback</strong>, a <strong>6-hour training-window stride</strong>, next-hour closing-price prediction and hourly live inference.</p>
+
+<h2>Remaining work</h2>
+<ul>
+<li>Complete the market-data and feature-engineering implementation.</li>
+<li>Train and validate the next-hour price model chronologically.</li>
+<li>Implement the deterministic BUY/HOLD/SELL strategy and risk-profile quantities.</li>
+<li>Backtest the system against the independent DCA benchmark.</li>
+<li>Run the planned live paper-trading demonstration and final financial evaluation.</li>
+</ul>
+
+<h2>Evidence</h2>
+<p>The project is still under active development and is not yet presented as a completed public GitHub case study.</p>
+<p><a href="/case-studies">← Back to case studies</a></p>
+</div></section></main>
+<footer><div class="container footer-grid"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><div class="small">Evidence-led technical portfolio</div></div></footer></body></html>
