@@ -1,0 +1,57 @@
+---
+import '../../styles/global.css';
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content="Customer Happiness Prediction case study — Nicholas Perikli."/><title>Customer Happiness Prediction — Nicholas Perikli</title></head><body>
+<header><div class="container nav"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><nav><a href="/">Home</a><a href="/case-studies">Case Studies</a><a href="/tutoring">Tutoring</a><a href="/about">About</a><a class="cta" href="mailto:nicholasperikli@gmail.com">Contact</a></nav></div></header>
+<main>
+<section class="page-head"><div class="container"><span class="status-pill completed">Completed</span><div class="eyebrow">Applied ML · Random Forest · Sensitivity Analysis</div><h1>Customer Happiness Prediction</h1><p class="section-lead">A small-data customer-survey study testing whether six service questions predict overall happiness reliably enough to support operational decisions.</p></div></section>
+<section><div class="container content">
+<section class="story-section"><h2>Project at a glance</h2><div class="story-grid">
+<div class="story-step"><strong>1 · Objective</strong><p>Assess whether six logistics-service survey questions predict overall customer happiness, identify the most stable drivers and test whether the survey could be shortened.</p></div>
+<div class="story-step"><strong>2 · Data</strong><p>126 survey responses with six 1–5 Likert questions and a binary happiness outcome, including 16 exact duplicates and 17 contradictory feature profiles.</p></div>
+<div class="story-step"><strong>3 · Method</strong><p>Train Random Forest models across four preprocessing variants, tune each with W&amp;B Bayesian sweeps, compare feature-selection methods and test hyperparameter transfer.</p></div>
+<div class="story-step"><strong>4 · Evaluation</strong><p>Use 5-fold stratified cross-validation as the primary evidence, a small 20% holdout as secondary evidence, and sensitivity analysis across cleaning choices rather than relying on one preferred dataset.</p></div>
+<div class="story-step story-impact"><strong>5 · Outcome</strong><p>On-time delivery and courier satisfaction were the most stable signals, while model performance remained too uncertain for autonomous use; the strongest recommendation is better data collection and a controlled survey-redesign pilot.</p></div>
+</div></section>
+
+<h2>Context and objective</h2>
+<p>The project asks whether customer-satisfaction survey answers are informative enough to predict overall happiness and, more importantly, whether the conclusions remain stable when ambiguous data-cleaning choices change.</p>
+
+<h2>Data and constraints</h2>
+<ul>
+<li><strong>126</strong> total responses, with six service questions and a binary happiness target.</li>
+<li><strong>16 exact duplicates</strong>; removing them changes class balance rather than only reducing row count.</li>
+<li><strong>17 contradictory profiles</strong>: identical survey answers with different happiness labels, showing that the six questions omit relevant context.</li>
+<li>Four variants are therefore analysed: Full, No duplicates, No contradictory profiles, and both filters combined.</li>
+</ul>
+
+<h2>Technical solution</h2>
+<p>Random Forest is used as the sole model family because the six ordinal survey variables may contain threshold effects and interactions. Each data variant receives its own Bayesian hyperparameter sweep, followed by feature-importance analysis, three-feature reduction experiments and transfer of the Full-dataset configuration to the cleaned variants.</p>
+
+<h2>Evaluation and evidence</h2>
+<p>The primary comparison uses identical 5-fold stratified CV folds on the 80% training portion. The remaining 20% is treated only as a secondary held-out check because each test set contains roughly 20–26 observations. The study deliberately compares conclusions across preprocessing variants rather than selecting the cleaning choice that produces the best score.</p>
+
+<h2>Key results</h2>
+<ul>
+<li>No data variant reaches 73% cross-validated accuracy; the strongest CV result is approximately <strong>65.6% accuracy / 69.8% F1</strong>.</li>
+<li>The Full tuned model reaches <strong>76.9%</strong> held-out accuracy, but only on 26 observations, so it is treated as high-variance secondary evidence.</li>
+<li><strong>X1 — on-time delivery</strong> and <strong>X5 — courier satisfaction</strong> rank at or near the top across variants and methods.</li>
+<li><strong>X2 — contents as expected</strong> has weak marginal correlation but useful conditional signal in some Random Forest analyses.</li>
+<li>Three-feature models are generally close to the six-feature models, supporting a survey-shortening pilot rather than an immediate permanent reduction.</li>
+</ul>
+
+<h2>Limitations and scope</h2>
+<p>This is a proof-of-concept sensitivity study, not a deployable customer classifier. The sample is small, contradictory profiles show that important explanatory variables are missing, and one or two changed predictions move held-out accuracy by several percentage points.</p>
+
+<h2>Practical relevance</h2>
+<p>The strongest business recommendation is to prioritise delivery-time reliability and courier-quality monitoring, investigate contradictory customer experiences directly, pilot a shorter survey and collect at least several hundred responses linked to operational delivery and order context before scaling predictive use.</p>
+
+<h2>What this case proves</h2>
+<p>I can treat small-data modelling as an evidence problem rather than a leaderboard exercise: diagnose contradictory labels, test preprocessing sensitivity, tune and compare models reproducibly, distinguish primary from high-variance secondary evidence, and convert uncertain model results into practical data-collection and service recommendations.</p>
+
+<h2>Evidence</h2>
+<p><a class="cta" href="https://github.com/NiknaxTheGreek/Customer-Happiness-Prediction" target="_blank" rel="noreferrer">View GitHub repository →</a></p>
+<p><a class="cta secondary" href="https://github.com/NiknaxTheGreek/Customer-Happiness-Prediction/blob/main/reports/Technical_Report.pdf" target="_blank" rel="noreferrer">Read technical report →</a></p>
+<p><a href="/case-studies">← Back to case studies</a></p>
+</div></section></main>
+<footer><div class="container footer-grid"><a class="brand" href="/"><div class="monogram"><span>N</span><span>P</span></div><span class="wordmark">Nicholas Perikli</span></a><div class="small">Evidence-led technical portfolio</div></div></footer></body></html>
